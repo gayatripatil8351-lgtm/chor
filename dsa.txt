@@ -1,430 +1,2298 @@
-//Queue
+Program 1
+Title: To implement a program in cpp for Array.
 
-#include<iostream>
-using namespace std;
-
-#define MAX 5   // ? Fixed
-
-class Queue{
-	int arr[MAX];
-	int front, rear;
-	
-	public:
-		Queue(){
-			front = -1;
-			rear = -1;
-		}
-		
-		// Function to insert element in queue
-		void enqueue(int x){
-			if (rear == MAX - 1){
-				cout << "Queue Overflow (Queue is full)\n";
-				return;
-			}
-			if(front == -1)  // first element
-				front = 0;
-			
-			arr[++rear] = x;
-			cout << x << " inserted into queue\n";
-		}
-		
-		void dequeue(){
-			if(front == -1 || front > rear){
-				cout << "Queue Underflow (Queue is empty)\n";
-				return;
-			}
-			
-			cout << arr[front] << " removed from queue\n";
-			front++;
-		}
-		
-		void display(){
-			if(front == -1 || front > rear){
-				cout << "Queue is empty\n";
-				return;
-			}
-			cout << "Queue elements: ";
-			for(int i = front; i <= rear; i++){
-				cout << arr[i] << " ";
-			}
-			cout << endl;
-		}
-};
-
-int main(){
-	Queue q;
-	int choice, value;
-	do{
-		cout << "\n----Queue Menu---\n";
-		cout << "1. Enqueue (Insert)\n";
-		cout << "2. Dequeue (Remove)\n";
-		cout << "3. Display\n";
-		cout << "4. Exit\n";
-		cout << "Enter your choice: ";
-		cin >> choice;
-		
-		switch(choice){
-			case 1:
-				cout << "Enter value to insert: ";
-				cin >> value;
-				q.enqueue(value);
-				break;
-			case 2:
-				q.dequeue();
-				break;
-			case 3:
-				q.display();
-				break;
-			case 4:
-				cout << "Exiting...\n";
-				break;
-			default:
-				cout << "Invalid choice\n";
-		}
-		
-	} while(choice != 4);
-	
-	return 0;
+#include <iostream>  
+using namespace std;  
+ 
+int main()  
+{ 
+    int A[100];  
+    int n, sum = 0;  
+ 
+    cout << "Enter size of array: ";  
+    cin >> n;  
+ 
+    for (int i = 0; i < n; i++)  
+    { 
+        cout << "Enter array element: ";  
+        cin >> A[i];  
+    } 
+ 
+    for (int i = 0; i < n; i++)  
+    { 
+        sum += A[i];  
+    } 
+    cout << "Summation of Array is = " << sum << endl;  
+ 
+    return 0;  
 }
 
-//DEQUEUE
+Program 2
+Title: To implement a program in cpp for Multidimensional Arrays .
 
-#include<iostream>
-#define SIZE 5   // maximum size of deque
-
-using namespace std;
-
-int deque[SIZE];
-int f = -1, r = -1;
-
-// insert_front function will insert the value from the front
-void insert_front(int x) {
-    if ((f == 0 && r == SIZE - 1) || (f == r + 1)) {
-        cout << "Overflow" << endl;
-    } else if (f == -1 && r == -1) {  // first element
-        f = r = 0;
-        deque[f] = x;
-    } else if (f == 0) {
-        f = SIZE - 1;   // wrap around
-        deque[f] = x;
-    } else {
-        f = f - 1;
-        deque[f] = x;
-    }
+#include <iostream>  
+using namespace std;  
+ 
+int main() {  
+    int rows, cols;  
+ 
+    cout << "Enter number of rows: ";  
+    cin >> rows;  
+    cout << "Enter number of columns: ";  
+    cin >> cols;  
+ 
+    // Declare a 2D array  
+    int arr[100][100];  
+ 
+    // Input elements  
+    cout << "Enter elements of the array:" << endl;  
+    for (int i = 0; i < rows; i++) {  
+        for (int j = 0; j < cols; j++) {  
+            cin >> arr[i][j];  
+        } 
+    } 
+  // Display elements  
+    cout << " \nThe 2D Array is: \n"; 
+    for (int i = 0; i < rows; i++) {  
+        for (int j = 0; j < cols; j++) {  
+            cout << arr[i][j] << " ";  
+        } 
+        cout << endl;  
+    } 
+ 
+    return 0;  
 }
 
-// insert_rear function will insert the value from the rear
-void insert_rear(int x) {
-    if ((f == 0 && r == SIZE - 1) || (f == r + 1)) {
-        cout << "Overflow" << endl;
-    } else if (f == -1 && r == -1) {  // first element
-        f = r = 0;
-        deque[r] = x;
-    } else if (r == SIZE - 1) {
-        r = 0;   // wrap around
-        deque[r] = x;
-    } else {
-        r++;
-        deque[r] = x;
-    }
+Program 3
+Title: To implement a program in cpp for Matrices.
+
+#include <iostream>  
+using namespace std;  
+ 
+int main() {  
+    int rows, cols;  
+ 
+    cout << "Enter number of rows: ";  
+    cin >> rows;  
+    cout << "Enter number of columns: ";  
+    cin >> cols;  
+ 
+    int A[100][100], B[100][100], Sum[100][100];  
+ 
+    // Input first matrix  
+    cout << " \nEnter elements of first matrix (A): \n"; 
+    for (int i = 0; i < rows; i++) {  
+        for (int j = 0; j < cols; j++) {  
+            cin >> A[i][j];  
+        } 
+    } 
+ 
+    // Input second matrix  
+    cout << " \nEnter elements of second matrix (B): \n"; 
+    for (int i = 0; i < rows; i++) {  
+        for (int j = 0; j < cols; j++) {  
+            cin >> B[i][j];  
+        } 
+    } 
+ 
+    // Add two matrices  
+    cout << " \nResultant Matrix after Addition (A + B): \n"; 
+    for (int i = 0; i < rows; i++) {  
+        for (int j = 0; j < cols; j++) {  
+            Sum[i][j] = A[i][j] + B[i][j];  
+            cout << Sum[i][j] << " ";  
+        } 
+        cout << endl;  
+    } 
+ 
+    return 0;  
 }
 
-// display function prints all the values of deque
-void display() {
-    if (f == -1 && r == -1) {
-        cout << "Deque is empty" << endl;
-        return;
-    }
+Program 4
+Title: Implementation of program based on Stack.
 
-    int i = f;
-    cout << "Elements in deque are: ";
-    while (i != r) {
-        cout << deque[i] << " ";
-        i = (i + 1) % SIZE;   // circular increment
-    }
-    cout << deque[r] << endl;
+#include <iostream>  
+using namespace std;  
+#define MAX 100   // Maximum size of stack  
+ 
+class Stack  
+{ 
+    int arr[MAX];   // Array to store stack elements  
+    int top;        // Index of top element  
+ 
+public:  
+    // Constructor initializes stack as empty  
+    Stack()  
+    { 
+        top = -1; 
+    } 
+    // Function to add element to stack  
+    void push(int x)  
+    { 
+        if (top == MAX - 1) 
+        { 
+            cout << "Stack Overflow (cannot push " << x << ")" << endl;  
+        } 
+        else 
+        { 
+            arr[++top] = x;  
+            cout << x << " pushed into stack" << endl;  
+        } 
+    } 
+    // Function to remove element from stack  
+    void pop()  
+    { 
+        if (top == -1) 
+        { 
+            cout << "Stack Underflow (nothing to pop)" << endl;  
+        } 
+        else 
+        { 
+            cout << arr[top --] << " popped from stack" << endl;  
+        } 
+    } 
+    // Function to return top element  
+    void peek()  
+    { 
+        if (top == -1) 
+        { 
+            cout << "Stack is empty" << endl;  
+        } 
+        else 
+        { 
+            cout << "Top element is " << arr[top] << endl;  
+        } 
+    } 
+    // Function to display stack  
+    void display()  
+    { 
+        if (top == -1) 
+        { 
+            cout << "Stack is empty" << endl;  
+        } 
+        else 
+        { 
+            cout << "Stack elements: ";  
+            for (int i = 0; i <= top; i++)  
+            { 
+                cout << arr[i] << " ";  
+            } 
+            cout << endl;  
+        } 
+    } 
+}; 
+int main()  
+{ 
+    Stack s;  
+    int choice, value;  
+ 
+    do 
+    { 
+        cout << " \n--- Stack Menu ---" << endl;  
+        cout << "1. Push" << endl;  
+        cout << "2. Pop" << endl;  
+        cout << "3. Peek" << endl;  
+        cout << "4. Display" << endl;  
+        cout << "5. Exit" << endl;  
+        cout << "Enter your choice: ";  
+        cin >> choice;  
+ 
+        switch (choice)  
+        { 
+            case 1:  
+                cout << "Enter value to push: ";  
+                cin >> value;  
+                s.push(value);  
+                break;  
+ 
+            case 2:  
+                s.pop();  
+                break;  
+            case 3:  
+                s.peek();  
+                break;  
+ 
+            case 4:  
+                s.display();  
+                break;  
+ 
+            case 5:  
+                cout << "Exiting..." << endl;  
+                break;  
+ 
+            default:  
+                cout << "Invalid choice!" << endl;  
+        } 
+    } 
+    while (choice != 5);  
+ 
+    return 0;  
 }
 
-// getfront function retrieves the first value of the deque
-void getfront() {
-    if (f == -1 && r == -1) {
-        cout << "Deque is empty" << endl;
-    } else {
-        cout << "The value at the front is: " << deque[f] << endl;
-    }
+Program 5
+Title: To implement a program in cpp for Infix to Postfix.
+
+#include <iostream>  
+#include <stack>  
+#include <string>  
+using namespace std;  
+ 
+// Function to return precedence of operators  
+int precedence(char c) {  
+    if (c == '^')  
+        return 3;  
+    else if (c == '*' || c == '/')  
+        return 2;  
+    else if (c == '+' || c == ' -') 
+        return 1;  
+    else 
+        return -1; 
+} 
+ 
+// Function to check if character is operator  
+bool isOperator(char c) {  
+    return (c == '+' || c == ' -' || c == '*' || c == '/' || c == '^');  
+} 
+ 
+// Function to convert Infix to Postfix  
+string infixToPostfix(string s) {  
+    stack<char> st;  
+    string result = "";  
+ 
+    for (int i = 0; i < s.length(); i++) {  
+        char c = s[i];  
+ 
+        // If operand ? add to result  
+        if (isalnum(c)) {  
+            result += c;  
+        } 
+        // If '(' ? push to stack  
+        else if (c == '(') {  
+            st.push(c);  
+        } 
+        // If ')' ? pop until '('  
+        else if (c == ')') {  
+            while (!st.empty() && st.top() != '(') {  
+                result += st.top();  
+                st.pop();  
+            } 
+            st.pop(); // remove '('  
+        } 
+        // If operator  
+        else if (isOperator(c)) {  
+            while (!st.empty() && precedence(st.top()) >= precedence(c)) {  
+                result += st.top();  
+                st.pop();  
+            } 
+            st.push(c);  
+        } 
+    } 
+ 
+    // Pop remaining operators  
+    while (!st.empty()) {  
+        result += st.top();  
+        st.pop();  
+    } 
+ 
+    return result;  
+} 
+ 
+int main() {  
+    string infix;  
+    cout << "Enter Infix Expression: ";  
+    cin >> infix;  
+ 
+    cout << "Postfix Expression: " << infixToPostfix(infix) << endl;  
+    return 0;  
 }
 
-// getrear function retrieves the last value of the deque
-void getrear() {
-    if (f == -1 && r == -1) {
-        cout << "Deque is empty" << endl;
-    } else {
-        cout << "The value at the rear is: " << deque[r] << endl;
-    }
+Program 6
+Title: To implement a program in cpp for Infix to Prefix.
+
+#include <iostream>  
+#include <stack>  
+#include <algorithm> // for reverse  
+using namespace std;  
+ 
+// Function to return precedence of operators  
+int precedence(char c) {  
+    if (c == '^') return 3;  
+    else if (c == '*' || c == '/') return 2;  
+    else if (c == '+' || c == ' -') return 1;  
+    else return -1; 
+} 
+ 
+// Function to check if operator  
+bool isOperator(char c) {  
+    return (c == '+' || c == ' -' || c == '*' || c == '/' || c == '^');  
+} 
+ 
+// Convert Infix ? Postfix (helper function)  
+string infixToPostfix(string s) {  
+    stack<char> st;  
+    string result = "";  
+ 
+    for (int i = 0; i < s.length(); i++) {  
+        char c = s[i];  
+ 
+        // If operand ? add  
+        if (isalnum(c)) {  
+            result += c;  
+        } 
+        // If '(' ? push  
+        else if (c == '(') {  
+            st.push(c);  
+        } 
+        // If ')' ? pop until '('  
+        else if (c == ')') {  
+            while (!st.empty() && st.top() != '(') {  
+                result += st.top();  
+                st.pop();  
+            } 
+            st.pop(); // remove '('  
+        } 
+        // If operator  
+        else if (isOperator(c)) {  
+            while (!st.empty() && precedence(st.top()) >= precedence(c)) {  
+                result += st.top();  
+                st.pop();  
+            } 
+            st.push(c);  
+        } 
+    } 
+ 
+    // Pop remaining operators  
+    while (!st.empty()) {  
+        result += st.top();  
+        st.pop();  
+    } 
+ 
+    return result;  
+} 
+ 
+// Function to convert Infix ? Prefix  
+string infixToPrefix(string infix) {  
+    // Step 1: Reverse infix  
+    reverse(infix.begin(), infix.end());  
+ 
+    // Step 2: Swap ( and )  
+    for (int i = 0; i < infix.length(); i++) {  
+        if (infix[i] == '(') infix[i] = ')';  
+        else if (infix[i] == ')') infix[i] = '(';  
+    } 
+ 
+    // Step 3: Convert to postfix  
+    string postfix = infixToPostfix(infix);  
+ 
+    // Step 4: Reverse postfix ? prefix  
+    reverse(postfix.begin(), postfix.end());  
+    return postfix;  
+} 
+ 
+int main() {  
+    string infix;  
+    cout << "Enter Infix Expression: ";  
+    cin >> infix;  
+ 
+    cout << "Prefix Expression: " << infixToPrefix(infix) << endl;  
+    return 0;  
 }
 
-// delete_front() function deletes the element from the front
-void delete_front() {
-    if (f == -1 && r == -1) {
-        cout << "Deque is empty" << endl;
-    } else if (f == r) {  // only one element
-        cout << "The deleted element is: " << deque[f] << endl;
-        f = r = -1;
-    } else if (f == SIZE - 1) {
-        cout << "The deleted element is: " << deque[f] << endl;
-        f = 0;  // wrap around
-    } else {
-        cout << "The deleted element is: " << deque[f] << endl;
-        f = f + 1;
-    }
+Program 7
+Title: To implement a program in cpp for Queue using array.
+
+#include <iostream>  
+using namespace std;  
+ 
+#define MAX 5   // maximum size of queue  
+ 
+class Queue {  
+    int arr[MAX];  
+    int front, rear;  
+ 
+public:  
+    Queue() {  
+        front = -1; 
+        rear = -1; 
+    } 
+ 
+    // Function to insert element in queue  
+    void enqueue(int x) {  
+        if (rear == MAX - 1) { 
+            cout << "Queue Overflow (Queue is full) \n"; 
+            return;  
+        } 
+        if (front == -1)   // first element  
+            front = 0;  
+        arr[++rear] = x;  
+        cout << x << " inserted into queue \n"; 
+    } 
+ 
+    // Function to delete element from queue  
+    void dequeue() {  
+        if (front == -1 || front > rear) {  
+            cout << "Queue Underflow (Queue is empty) \n"; 
+            return;  
+        } 
+        cout << arr[front] << " removed from queue \n"; 
+        front++;  
+    } 
+ 
+    // Function to display queue  
+    void display() {  
+        if (front == -1 || front > rear) {  
+            cout << "Queue is empty \n"; 
+            return;  
+        } 
+        cout << "Queue elements: ";  
+        for (int i = front; i <= rear; i++) {  
+            cout << arr[i] << " ";  
+        } 
+        cout << endl;  
+    } 
+}; 
+ 
+// Main function  
+int main() {  
+    Queue q;  
+    int choice, value;  
+ 
+    do { 
+        cout << " \n--- Queue Menu ---\n"; 
+        cout << "1. Enqueue (Insert) \n"; 
+        cout << "2. Dequeue (Remove) \n"; 
+        cout << "3. Display \n"; 
+        cout << "4. Exit \n"; 
+        cout << "Enter your choice: ";  
+        cin >> choice;  
+ 
+        switch (choice) {  
+        case 1:  
+            cout << "Enter value to insert: ";  
+            cin >> value;  
+            q.enqueue(value);  
+            break;  
+        case 2:  
+            q.dequeue();  
+            break;  
+        case 3:  
+            q.display();  
+            break;  
+        case 4:  
+            cout << "Exiting... \n"; 
+            break;  
+        default:  
+            cout << "Invalid choice! \n"; 
+        } 
+    } while (choice != 4);  
+ 
+    return 0;  
 }
 
-// delete_rear() function deletes the element from the rear
-void delete_rear() {
-    if (f == -1 && r == -1) {
-        cout << "Deque is empty" << endl;
-    } else if (f == r) {  // only one element
-        cout << "The deleted element is: " << deque[r] << endl;
-        f = r = -1;
-    } else if (r == 0) {
-        cout << "The deleted element is: " << deque[r] << endl;
-        r = SIZE - 1;   // wrap around
-    } else {
-        cout << "The deleted element is: " << deque[r] << endl;
-        r = r - 1;
-    }
+Program 8
+Title: To implement a program in CPP for Deques.
+
+#include <iostream>  
+#define SIZE 5   // maximum size of deque  
+ 
+using namespace std;  
+ 
+int deque[SIZE];  
+int f = -1, r = -1; 
+ 
+// insert_front function will insert the value from the front  
+void insert_front(int x) {  
+    if ((f == 0 && r == SIZE - 1) || (f == r + 1)) {  
+        cout << "Overflow" << endl;  
+    } else if (f == -1 && r == -1) {  // first element  
+        f = r = 0;  
+        deque[f] = x;  
+    } else if (f == 0) {  
+        f = SIZE - 1;   // wrap around  
+        deque[f] = x;  
+    } else {  
+        f = f - 1; 
+        deque[f] = x;  
+    } 
+} 
+ 
+// insert_rear function will insert the value from the rear  
+void insert_rear(int x) {  
+    if ((f == 0 && r == SIZE - 1) || (f == r + 1)) {  
+        cout << "Overflow" << endl;  
+    } else if (f == -1 && r == -1) {  // first element  
+        f = r = 0;  
+        deque[r] = x;  
+    } else if (r == SIZE - 1) { 
+        r = 0;   // wrap around  
+        deque[r] = x;  
+    } else {  
+        r++; 
+        deque[r] = x;  
+    } 
+} 
+ 
+// display function prints all the values of deque  
+void display() {  
+    if (f == -1 && r == -1) { 
+        cout << "Deque is empty" << endl;  
+        return;  
+    } 
+ 
+    int i = f;  
+    cout << "Elements in deque are: ";  
+    while (i != r) {  
+        cout << deque[i] << " ";  
+        i = (i + 1) % SIZE;   // circular increment  
+    } 
+    cout << deque[r] << endl;  
+} 
+ 
+// getfront function retrieves the first value of the deque  
+void getfront() {  
+    if (f == -1 && r == -1) { 
+        cout << "Deque is empty" << endl;  
+    } else {  
+        cout << "The value at the front is: " << deque[f] << endl;  
+    } 
+} 
+ 
+// getrear function retrieves the last value of the deque  
+void getrear() {  
+    if (f == -1 && r == -1) { 
+        cout << "Deque is empty" << endl;  
+    } else {  
+        cout << "The value at the rear is: " << deque[r] << endl;  
+    } 
+} 
+ 
+// delete_front() function deletes the element from the front  
+void delete_front() {  
+    if (f == -1 && r == -1) { 
+        cout << "Deque is empty" << endl;  
+    } else if (f == r) {  // only one element  
+        cout << "The deleted element is: " << deque[f] << endl;  
+        f = r = -1; 
+    } else if (f == SIZE - 1) { 
+        cout << "The deleted element is: " << deque[f] << endl;  
+        f = 0;  // wrap around  
+    } else {  
+        cout << "The deleted element is: " << deque[f] << endl;  
+        f = f + 1;  
+    } 
+} 
+ 
+// delete_rear() function deletes the element from the rear  
+void delete_rear() {  
+    if (f == -1 && r == -1) { 
+        cout << "Deque is empty" << endl;  
+    } else if (f == r) {  // only one element  
+        cout << "The deleted element is: " << deque[r] << endl;  
+        f = r = -1; 
+    } else if (r == 0) {  
+        cout << "The deleted element is: " << deque[r] << endl;  
+        r = SIZE - 1;   // wrap around  
+    } else {  
+        cout << "The deleted element is: " << deque[r] << endl;  
+        r = r - 1; 
+    } 
+} 
+ 
+// main function  
+int main() {  
+    insert_front(20);  
+    insert_front(10);  
+    insert_rear(30);  
+    insert_rear(50);  
+    insert_rear(80);  
+ 
+    display();     // Display the values of deque  
+    getfront();    // Retrieve the value at front -end 
+    getrear();     // Retrieve the value at rear -end 
+ 
+    delete_front();  
+    delete_rear();  
+ 
+    display();     // Display the values after deletion  
+ 
+    return 0;  
 }
 
-// main function
-int main() {
-    insert_front(20);
-    insert_front(10);
-    insert_rear(30);
-    insert_rear(50);
-    insert_rear(80);
+Program 9
+Title: To implement a program in CPP for Linear(Single) Linked List.
 
-    display();     // Display the values of deque
-    getfront();    // Retrieve the value at front-end
-    getrear();     // Retrieve the value at rear-end
-
-    delete_front();
-    delete_rear();
-
-    display();     // Display the values after deletion
-
-    return 0;
+#include <iostream>  
+using namespace std;  
+ 
+// Node structure  
+struct Node {  
+    int data;  
+    Node* next;  
+}; 
+ 
+// Head pointer (start of the list)  
+Node* head = NULL;  
+ 
+// Insert at the beginning  
+void insertAtBeginning(int value) {  
+    Node* newNode = new Node();  
+    newNode ->data = value;  
+    newNode ->next = head;   // new node points to old head  
+    head = newNode;         // new node becomes new head  
+} 
+ 
+// Insert at the end  
+void insertAtEnd(int value) {  
+    Node* newNode = new Node();  
+    newNode ->data = value;  
+    newNode ->next = NULL;  
+ 
+    if (head == NULL) {  
+        head = newNode;  
+        return;  
+    } 
+ 
+    Node* temp = head;  
+    while (temp ->next != NULL) {  
+        temp = temp ->next;  
+    } 
+    temp ->next = newNode;  
+} 
+ 
+// Delete a Node  
+void deleteNode(int value) {  
+    if (head == NULL) {  
+        cout << "List is empty. \n"; 
+        return;  
+    } 
+ 
+    // Delete the head node  
+    if (head ->data == value) {  
+        Node* temp = head;  
+        head = head ->next;  
+        delete temp;  
+        return;  
+    } 
+ 
+    Node* temp = head;  
+    Node* prev = NULL;  
+ 
+    while (temp != NULL && temp ->data != value) {  
+        prev = temp;  
+        temp = temp ->next;  
+    } 
+ 
+    if (temp == NULL) {  
+        cout << "Value not found. \n"; 
+        return;  
+    } 
+ 
+    prev->next = temp ->next;  
+    delete temp;  
+} 
+ 
+// Display the list  
+void display() {  
+    if (head == NULL) {  
+        cout << "List is empty. \n"; 
+        return;  
+    } 
+ 
+    Node* temp = head;  
+    cout << "Linked List: ";  
+    while (temp != NULL) {  
+        cout << temp ->data << " -> "; 
+        temp = temp ->next;  
+    } 
+    cout << "NULL \n"; 
+} 
+ 
+// Main Function (Menu Driven)  
+int main() {  
+    int choice, value;  
+ 
+    while (true) {  
+        cout << " \n=== Singly Linked List Menu === \n"; 
+        cout << "1. Insert at Beginning \n"; 
+        cout << "2. Insert at End \n"; 
+        cout << "3. Delete a Node \n"; 
+        cout << "4. Display List \n"; 
+        cout << "5. Exit \n"; 
+        cout << "Enter choice: ";  
+        cin >> choice;  
+ 
+        switch (choice) {  
+            case 1:  
+                cout << "Enter value: ";  
+                cin >> value;  
+                insertAtBeginning(value);  
+                break;  
+ 
+            case 2:  
+                cout << "Enter value: ";  
+                cin >> value;  
+                insertAtEnd(value);  
+                break;  
+ 
+            case 3:  
+                cout << "Enter value to delete: ";  
+                cin >> value;  
+                deleteNode(value);  
+                break;  
+ 
+            case 4:  
+                display();  
+                break;  
+ 
+            case 5:  
+                cout << "Exiting... \n"; 
+                return 0;  
+ 
+            default:  
+                cout << "Invalid choice! \n"; 
+        } 
+    } 
 }
 
-//DEQUEUE
+Program 10
+Title: To implement a program in CPP for Circular Linked List.
 
-#include<iostream>
-#define SIZE 5   // maximum size of deque
-
-using namespace std;
-
-int deque[SIZE];
-int f = -1, r = -1;
-
-// insert_front function will insert the value from the front
-void insert_front(int x) {
-    if ((f == 0 && r == SIZE - 1) || (f == r + 1)) {
-        cout << "Overflow" << endl;
-    } else if (f == -1 && r == -1) {  // first element
-        f = r = 0;
-        deque[f] = x;
-    } else if (f == 0) {
-        f = SIZE - 1;   // wrap around
-        deque[f] = x;
-    } else {
-        f = f - 1;
-        deque[f] = x;
-    }
+#include <iostream>  
+using namespace std;  
+ 
+// Node structure  
+struct Node {  
+    int data;  
+    Node* next;  
+}; 
+ 
+Node* head = NULL; // head of circular linked list  
+ 
+// Insert at Beginning  
+void insertAtBeginning(int value) {  
+    Node* newNode = new Node();  
+    newNode ->data = value;  
+ 
+    if (head == NULL) {  // first node  
+        head = newNode;  
+        newNode ->next = head;  
+        return;  
+    } 
+ 
+    Node* temp = head;  
+    while (temp ->next != head) {  
+        temp = temp ->next;  
+    } 
+ 
+    newNode ->next = head;  
+    temp ->next = newNode;  
+    head = newNode;  
+} 
+ 
+// Insert at End  
+void insertAtEnd(int value) {  
+    Node* newNode = new Node();  
+    newNode ->data = value;  
+ 
+    if (head == NULL) {  
+        head = newNode;  
+        newNode ->next = head;  
+        return;  
+    } 
+ 
+    Node* temp = head;  
+    while (temp ->next != head) {  
+        temp = temp ->next;  
+    } 
+ 
+    temp ->next = newNode;  
+    newNode ->next = head;  
+} 
+ 
+// Delete a Node  
+void deleteNode(int value) {  
+    if (head == NULL) {  
+        cout << "List is empty. \n"; 
+        return;  
+    } 
+ 
+    // If only one node  
+    if (head ->data == value && head ->next == head) {  
+        delete head;  
+        head = NULL;  
+        return;  
+    } 
+ 
+    Node* temp = head;  
+    Node* prev = NULL;  
+ 
+    // If head node is to be deleted  
+    if (head ->data == value) {  
+        while (temp ->next != head) {  
+            temp = temp ->next;  
+        } 
+        temp ->next = head ->next;  
+        delete head;  
+        head = temp ->next;  
+        return;  
+    } 
+ 
+    // Other nodes  
+    prev = head;  
+    temp = head ->next;  
+ 
+    while (temp != head && temp ->data != value) {  
+        prev = temp;  
+        temp = temp ->next;  
+    } 
+ 
+    if (temp == head) {  
+        cout << "Value not found. \n"; 
+        return;  
+    } 
+ 
+    prev->next = temp ->next;  
+    delete temp;  
+} 
+ 
+ 
+// Display the List  
+void display() {  
+    if (head == NULL) {  
+        cout << "List is empty. \n"; 
+        return;  
+    } 
+ 
+    Node* temp = head;  
+    cout << "Circular Linked List: ";  
+    do { 
+        cout << temp ->data << " -> "; 
+        temp = temp ->next;  
+    } while (temp != head);  
+ 
+    cout << "(back to head) \n"; 
+} 
+ 
+// Main Menu  
+int main() {  
+    int choice, value;  
+ 
+    while (true) {  
+        cout << " \n=== Circular Linked List Menu === \n"; 
+        cout << "1. Insert at Beginning \n"; 
+        cout << "2. Insert at End \n"; 
+        cout << "3. Delete a Node \n"; 
+        cout << "4. Display List \n"; 
+        cout << "5. Exit \n"; 
+        cout << "Enter choice: ";  
+        cin >> choice;  
+        switch (choice) {  
+            case 1:  
+                cout << "Enter value: ";  
+                cin >> value;  
+                insertAtBeginning(value);  
+                break;  
+ 
+            case 2:  
+                cout << "Enter value: ";  
+                cin >> value;  
+                insertAtEnd(value);  
+                break;  
+ 
+            case 3:  
+                cout << "Enter value to delete: ";  
+                cin >> value;  
+                deleteNode(value);  
+                break;  
+ 
+            case 4:  
+                display();  
+                break;  
+ 
+            case 5:  
+                cout << "Exiting... \n"; 
+                return 0;  
+            default:  
+                cout << "Invalid choice! \n"; 
+        } 
+    } 
 }
 
-// insert_rear function will insert the value from the rear
-void insert_rear(int x) {
-    if ((f == 0 && r == SIZE - 1) || (f == r + 1)) {
-        cout << "Overflow" << endl;
-    } else if (f == -1 && r == -1) {  // first element
-        f = r = 0;
-        deque[r] = x;
-    } else if (r == SIZE - 1) {
-        r = 0;   // wrap around
-        deque[r] = x;
-    } else {
-        r++;
-        deque[r] = x;
-    }
+Program 11
+Title: To implement a program in CPP for Doubly Linked List.
+
+#include <iostream>  
+using namespace std;  
+ 
+// Node structure for Doubly Linked List  
+struct Node {  
+    int data;  
+    Node* prev;   // points to previous node  
+    Node* next;   // points to next node  
+}; 
+ 
+Node* head = NULL;  // start of the list  
+ 
+// Insert at the beginning  
+void insertAtBeginning(int value) {  
+    Node* newNode = new Node();  
+    newNode ->data = value;  
+    newNode ->prev = NULL;  
+    newNode ->next = head;  
+ 
+    if (head != NULL)  
+        head ->prev = newNode;  
+    head = newNode;   // new node becomes the head  
+} 
+ 
+// Insert at the end  
+void insertAtEnd(int value) {  
+    Node* newNode = new Node();  
+    newNode ->data = value;  
+    newNode ->next = NULL;  
+ 
+    if (head == NULL) {  
+        newNode ->prev = NULL;  
+        head = newNode;  
+        return;  
+    } 
+ 
+    Node* temp = head;  
+    while (temp ->next != NULL)  
+        temp = temp ->next;  
+ 
+    temp ->next = newNode;  
+    newNode ->prev = temp;  
+} 
+ 
+// Delete a Node by value  
+void deleteNode(int value) {  
+    if (head == NULL) {  
+        cout << "List is empty. \n"; 
+        return;  
+    } 
+ 
+    Node* temp = head;  
+ 
+    // If head node is to be deleted  
+    if (temp ->data == value) {  
+        head = temp ->next;  
+        if (head != NULL)  
+            head ->prev = NULL;  
+        delete temp;  
+        return;  
+    } 
+ 
+    // Search other nodes  
+    while (temp != NULL && temp ->data != value)  
+        temp = temp ->next;  
+ 
+    if (temp == NULL) {  
+        cout << "Value not found. \n"; 
+        return;  
+    } 
+ 
+    temp ->prev ->next = temp ->next;  
+ 
+    if (temp ->next != NULL)  
+        temp ->next ->prev = temp ->prev;  
+    delete temp;  
+} 
+ 
+// Display the list  
+void display() {  
+    if (head == NULL) {  
+        cout << "List is empty. \n"; 
+        return;  
+    } 
+ 
+    Node* temp = head;  
+    cout << "Doubly Linked List: ";  
+    while (temp != NULL) {  
+        cout << temp ->data << " < -> "; 
+        temp = temp ->next;  
+    } 
+    cout << "NULL \n"; 
+} 
+ 
+// Main (Menu Driven)  
+int main() {  
+    int choice, value;  
+ 
+    while (true) {  
+        cout << " \n=== Doubly Linked List Menu === \n"; 
+        cout << "1. Insert at Beginning \n"; 
+        cout << "2. Insert at End \n"; 
+        cout << "3. Delete a Node \n"; 
+        cout << "4. Display List \n"; 
+        cout << "5. Exit \n"; 
+        cout << "Enter choice: ";  
+        cin >> choice;  
+ 
+        switch (choice) {  
+            case 1:  
+                cout << "Enter value: ";  
+                cin >> value;  
+                insertAtBeginning(value);  
+                break;  
+ 
+            case 2:  
+                cout << "Enter value: ";  
+                cin >> value;  
+                insertAtEnd(value);  
+                break;  
+ 
+            case 3:  
+                cout << "Enter value to delete: ";  
+                cin >> value;  
+                deleteNode(value);  
+                break;  
+ 
+            case 4:  
+                display();  
+                break;  
+ 
+            case 5:  
+                cout << "Exiting... \n"; 
+                return 0;  
+ 
+            default:  
+                cout << "Invalid choice. \n"; 
+        } 
+    } 
 }
 
-// display function prints all the values of deque
-void display() {
-    if (f == -1 && r == -1) {
-        cout << "Deque is empty" << endl;
-        return;
-    }
+Program 12
+Title: Implementation of programs based on Binary Seach Tree.
 
-    int i = f;
-    cout << "Elements in deque are: ";
-    while (i != r) {
-        cout << deque[i] << " ";
-        i = (i + 1) % SIZE;   // circular increment
-    }
-    cout << deque[r] << endl;
+#include <iostream>  
+using namespace std;  
+ 
+struct Node {                  
+    int data;  
+    Node* left;  
+    Node* right;  
+}; 
+ 
+// function to Create new node  
+Node* createNode(int value) {  
+    Node* newNode = new Node();   //create new node  
+    newNode ->data = value;                //store a given value  
+    newNode ->left = newNode ->right = nullptr;     //initially no children  
+    return newNode;  
+} 
+ 
+// Insert function to add node in BST  
+Node* insert(Node* root, int value) {  
+    if (root == nullptr)                      
+        return createNode(value);  
+ 
+    if (value < root ->data)       
+        root->left = insert(root ->left, value);      //if value is small than current node go to left 
+subtree  
+    else if (value > root ->data)  
+        root->right = insert(root ->right, value);        //if value is greater than current node go to right 
+subtree  
+ 
+    return root;  
+} 
+ 
+// Inorder traversal (Left, Root, Right)  
+void inorder(Node* root) {  
+    if (root != nullptr) {  
+        inorder(root ->left);  
+        cout << root ->data << " ";  
+        inorder(root ->right);  
+    } 
+} 
+ 
+int main() {  
+    Node* root = nullptr;      //start with empty tree root=null  
+ 
+    root = insert(root, 50);  
+    insert(root, 30);  
+    insert(root, 70);  
+    insert(root, 20);  
+    insert(root, 40);  
+ 
+    cout << "Inorder Traversal: ";  
+    inorder(root);    //visit all nodes of a binary tree in inorder sequence.  
+    return 0;  
 }
 
-// getfront function retrieves the first value of the deque
-void getfront() {
-    if (f == -1 && r == -1) {
-        cout << "Deque is empty" << endl;
-    } else {
-        cout << "The value at the front is: " << deque[f] << endl;
-    }
+Program 13
+Title: Implementation of programs based on In -order, Pre -order, Post -order   
+Traversals.
+
+#include <iostream>  
+using namespace std;  
+ 
+struct Node {  
+    int data;  
+    Node *left, *right;  
+ 
+    Node(int val) {  
+        data = val;  
+        left = right = NULL;  
+    } 
+}; 
+ 
+Node* insert(Node* root, int val) {  
+    if (root == nullptr)  
+        return new Node(val);  
+ 
+    if (val < root ->data)  
+        root->left = insert(root ->left, val);  
+    else if (val > root ->data)  
+        root->right = insert(root ->right, val);  
+ 
+    return root;  
+} 
+ 
+// Inorder Traversal  
+void inorder(Node* root) {  
+    if (!root) return;  
+    inorder(root ->left);  
+    cout << root ->data << " ";  
+    inorder(root ->right);  
+} 
+ 
+// Preorder Traversal  
+void preorder(Node* root) {  
+    if (!root) return;  
+    cout << root ->data << " ";  
+    preorder(root ->left);  
+    preorder(root ->right);  
+} 
+ 
+// Postorder Traversal  
+void postorder(Node* root) {  
+    if (!root) return;  
+    postorder(root ->left);  
+    postorder(root ->right);  
+    cout << root ->data << " ";  
+} 
+ 
+int main() {  
+    Node* root = nullptr;  
+    int n, val;  
+ 
+    cout << "How many values do you want to insert into the BST? ";  
+    cin >> n;  
+ 
+    cout << "Enter " << n << " values: \n"; 
+    for (int i = 0; i < n; i++) {  
+        cin >> val;  
+        root = insert(root, val);  
+    } 
+ 
+    cout << " \nInorder:   ";  
+    inorder(root);  
+ 
+    cout << " \nPreorder:  ";  
+    preorder(root);  
+ 
+    cout << " \nPostorder: ";  
+    postorder(root);  
+ 
+    cout << endl;  
+    return 0;  
 }
 
-// getrear function retrieves the last value of the deque
-void getrear() {
-    if (f == -1 && r == -1) {
-        cout << "Deque is empty" << endl;
-    } else {
-        cout << "The value at the rear is: " << deque[r] << endl;
-    }
+Program 14
+Title: Implementation of programs based on Min Heap Tree.
+
+#include <iostream>  
+using namespace std;  
+ 
+void heapify(int heap[], int n, int i) {  
+    int smallest = i;  
+    int left = 2*i + 1;  
+    int right = 2*i + 2;  
+ 
+    if(left < n && heap[left] < heap[smallest])  
+        smallest = left;  
+    if(right < n && heap[right] < heap[smallest])  
+        smallest = right;  
+ 
+    if(smallest != i) {  
+        swap(heap[i], heap[smallest]);  
+        heapify(heap, n, smallest);  
+    } 
+} 
+ 
+void insert(int heap[], int &n, int key) {  
+    heap[n] = key;  
+    int i = n;  
+    n++;  
+    while(i != 0 && heap[(i -1)/2] > heap[i]) {  
+        swap(heap[i], heap[(i -1)/2]);  
+        i = (i -1)/2;  
+    } 
+} 
+ 
+int extractMin(int heap[], int &n) {  
+    if(n <= 0) return -1; 
+    int root = heap[0];  
+    heap[0] = heap[n -1]; 
+    n--; 
+    heapify(heap, n, 0);  
+    return root;  
+} 
+ 
+int main() {  
+    int heap[100], size = 0;  
+    int n, value;  
+ 
+    cout << "How many values do you want to insert into the Min Heap? ";  
+    cin >> n;  
+ 
+    cout << "Enter " << n << " values: \n"; 
+    for(int i = 0; i < n; i++) {  
+        cin >> value;  
+        insert(heap, size, value);  
+    } 
+ 
+    cout << " \nMin element: " << extractMin(heap, size) << endl;  
+ 
+    cout << "Heap now: ";  
+    for(int i = 0; i < size; i++)  
+        cout << heap[i] << " ";  
+ 
+    return 0;  
 }
 
-// delete_front() function deletes the element from the front
-void delete_front() {
-    if (f == -1 && r == -1) {
-        cout << "Deque is empty" << endl;
-    } else if (f == r) {  // only one element
-        cout << "The deleted element is: " << deque[f] << endl;
-        f = r = -1;
-    } else if (f == SIZE - 1) {
-        cout << "The deleted element is: " << deque[f] << endl;
-        f = 0;  // wrap around
-    } else {
-        cout << "The deleted element is: " << deque[f] << endl;
-        f = f + 1;
-    }
+Program 15
+Title: Implementation of programs based on Max Heap Tree.
+
+#include <iostream>  
+using namespace std;  
+ 
+// Heapify function to maintain max -heap property  
+void heapify(int heap[], int n, int i) {  
+    int largest = i;          // Assume current node is largest  
+    int left = 2*i + 1;       // Left child index  
+    int right = 2*i + 2;      // Right child index  
+ 
+    if(left < n && heap[left] > heap[largest])  
+        largest = left;  
+    if(right < n && heap[right] > heap[largest])  
+        largest = right;  
+ 
+    if(largest != i) {  
+        swap(heap[i], heap[largest]);  
+        heapify(heap, n, largest);  
+    } 
+} 
+ 
+// Insert a new key into the heap  
+void insert(int heap[], int &n, int key) {  
+    heap[n] = key;  
+    int i = n;  
+    n++;  
+ 
+    // Bubble up to maintain max -heap  
+    while(i != 0 && heap[(i -1)/2] < heap[i]) {  
+        swap(heap[i], heap[(i -1)/2]);  
+        i = (i -1)/2;  
+    } 
+} 
+ 
+// Extract the maximum element (root)  
+int extractMax(int heap[], int &n) {  
+    if(n <= 0) return -1; 
+ 
+    int root = heap[0];  
+    heap[0] = heap[n -1]; 
+    n--; 
+    heapify(heap, n, 0);  
+    return root;  
+} 
+ 
+int main() {  
+    int heap[100], size = 0;  
+    int n, value;  
+ 
+    cout << "How many values do you want to insert into the Max Heap? ";  
+    cin >> n;  
+ 
+    cout << "Enter " << n << " values: \n"; 
+    for(int i = 0; i < n; i++) {  
+        cin >> value;  
+        insert(heap, size, value);  
+    } 
+ 
+    cout << " \nMax element: " << extractMax(heap, size) << endl;  
+ 
+    cout << "Heap now: ";  
+    for(int i = 0; i < size; i++)  
+        cout << heap[i] << " ";  
+ 
+    return 0;  
 }
 
-// delete_rear() function deletes the element from the rear
-void delete_rear() {
-    if (f == -1 && r == -1) {
-        cout << "Deque is empty" << endl;
-    } else if (f == r) {  // only one element
-        cout << "The deleted element is: " << deque[r] << endl;
-        f = r = -1;
-    } else if (r == 0) {
-        cout << "The deleted element is: " << deque[r] << endl;
-        r = SIZE - 1;   // wrap around
-    } else {
-        cout << "The deleted element is: " << deque[r] << endl;
-        r = r - 1;
-    }
+Program 16
+Title: To implement a program in cpp for Depth First Traversal.
+
+#include <iostream>  
+using namespace std;  
+int main() {  
+    int n, e, u, v;  
+    int graph[10][10] = {0};   // adjacency matrix  
+    int visited[10] = {0};     // visited array  
+    int stack[10], top = -1; 
+ 
+    cout << "Enter number of vertices: ";  
+    cin >> n;  
+ 
+    cout << "Enter number of edges: ";  
+    cin >> e;  
+ 
+    cout << "Enter each edge (u v): \n"; 
+    for (int i = 1; i <= e; i++) {  
+        cin >> u >> v;  
+        graph[u][v] = 1;  
+        graph[v][u] = 1;   // undirected graph  
+    } 
+ 
+    cout << "Enter starting vertex: ";  
+    cin >> v;  
+ 
+    cout << " \nDFS Traversal: ";  
+ 
+    stack[++top] = v;   // push starting vertex  
+ 
+    while (top != -1) { 
+        int node = stack[top --];   // pop  
+ 
+        if (visited[node] == 0) {  
+            cout << node << " ";  
+            visited[node] = 1;  
+ 
+            // push all unvisited neighbors  
+            for (int j = n; j >= 1; j --) { 
+                if (graph[node][j] == 1 && !visited[j]) {  
+                    stack[++top] = j;  
+                } 
+            } 
+        } 
+    } 
+ 
+    cout << " \n"; 
+ 
+    return 0;  
 }
 
-// main function
-int main() {
-    insert_front(20);
-    insert_front(10);
-    insert_rear(30);
-    insert_rear(50);
-    insert_rear(80);
+Program 17
+Title: To implement a program in cpp for Breadth First Traversal.
 
-    display();     // Display the values of deque
-    getfront();    // Retrieve the value at front-end
-    getrear();     // Retrieve the value at rear-end
-
-    delete_front();
-    delete_rear();
-
-    display();     // Display the values after deletion
-
-    return 0;
+#include <iostream>  
+using namespace std;  
+ 
+int main() {  
+    int n, e, u, v;  
+    int graph[10][10] = {0};   // adjacency matrix  
+    int visited[10] = {0};     // visited array  
+    int queue[10], front = 0, rear = -1;  // simple queue  
+ 
+    cout << "Enter number of vertices: ";  
+    cin >> n;  
+ 
+    cout << "Enter number of edges: ";  
+    cin >> e;  
+ 
+    cout << "Enter each edge (u v): \n"; 
+    for (int i = 1; i <= e; i++) {  
+        cin >> u >> v;  
+        graph[u][v] = 1;  
+        graph[v][u] = 1;   // undirected graph  
+    } 
+    cout << "Enter starting vertex: ";  
+    cin >> v;  
+ 
+    cout << " \nBFS Traversal: ";  
+ 
+    queue[++rear] = v;   // enqueue starting vertex  
+    visited[v] = 1;  
+ 
+    while (front <= rear) {  
+        int node = queue[front++];  // dequeue  
+        cout << node << " ";  
+ 
+        // enqueue all unvisited neighbors  
+        for (int j = 1; j <= n; j++) {  
+            if (graph[node][j] == 1 && !visited[j]) {  
+                queue[++rear] = j;  
+                visited[j] = 1;  
+            } 
+        } 
+    } 
+ 
+    cout << " \n"; 
+    return 0;  
 }
 
+Program 18
+Title: To implement a program in cpp for obtaining shortest path using Dijkstra 
+Algorithm.
 
-//In order,Post order,pre order
-
-#include <iostream>
-using namespace std;
-
-// Structure for a node in BST
-struct Node {
-    int data;
-    Node *left, *right;
-
-    // Constructor
-    Node(int val) {
-        data = val;
-        left = right = NULL;
-    }
-};
-
-// Function to insert a new value into the BST
-Node* insert(Node* root, int val) {
-    if (root == NULL)
-        return new Node(val);
-
-    if (val < root->data)
-        root->left = insert(root->left, val);   // smaller ? left
-    else if (val > root->data)
-        root->right = insert(root->right, val); // greater ? right
-
-    return root;
+#include <iostream>  
+#include <climits> // For INT_MAX  
+using namespace std;  
+ 
+// Function to find the vertex with minimum distance  
+int minDistance(int dist[], bool visited[], int V) {  
+    int min = INT_MAX, min_index = -1; 
+ 
+    for (int v = 0; v < V; v++) {  
+        if (!visited[v] && dist[v] <= min) {  
+            min = dist[v];  
+            min_index = v;  
+        } 
+    } 
+ 
+    return min_index;  
+} 
+ 
+// Function to print the shortest distances  
+void printSolution(int dist[], int V) {  
+    cout << "Vertex \tDistance from Source \n"; 
+    for (int i = 0; i < V; i++)  
+        cout << i << " \t" << dist[i] << " \n"; 
+} 
+ 
+// Dijkstra’s algorithm  
+void dijkstra(int graph[][10], int V, int src) {  
+    int dist[V];       // Shortest distances  
+    bool visited[V];   // Visited vertices  
+ 
+    // Initialize distances and visited array  
+    for (int i = 0; i < V; i++) {  
+        dist[i] = INT_MAX;  
+        visited[i] = false;  
+    } 
+ 
+    dist[src] = 0; // Distance of source to itself is 0  
+ 
+    // Find shortest path for all vertices  
+    for (int count = 0; count < V - 1; count++) {  
+        int u = minDistance(dist, visited, V); // Pick minimum distance vertex  
+        visited[u] = true;  
+ 
+        // Update distance of neighbors  
+        for (int v = 0; v < V; v++) {  
+            if (!visited[v] && graph[u][v] && dist[u] != INT_MAX &&  
+                dist[u] + graph[u][v] < dist[v]) {  
+                dist[v] = dist[u] + graph[u][v];  
+            } 
+        } 
+    } 
+ 
+    printSolution(dist, V);  
+} 
+ 
+int main() {  
+    int V;  
+ 
+    cout << "Enter number of vertices: ";  
+    cin >> V;  
+ 
+    int graph[10][10];  
+ 
+    cout << "Enter adjacency matrix (0 for no edge): \n"; 
+    for (int i = 0; i < V; i++)  
+        for (int j = 0; j < V; j++)  
+            cin >> graph[i][j];  
+ 
+    int source;  
+    cout << "Enter source vertex (0 to " << V -1 << "): ";  
+    cin >> source;  
+ 
+    dijkstra(graph, V, source);  
+ 
+    return 0;  
 }
 
-// Inorder Traversal (Left - Root - Right)
-void inorder(Node* root) {
-    if (root == NULL)
-        return;
-    inorder(root->left);
-    cout << root->data << " ";
-    inorder(root->right);
+Program 19
+Title: To implement a program in cpp for obtaining shortest Path using Floyd  
+Warshall Algorithm.
+
+#include <iostream>  
+using namespace std;  
+const int INF = 99999; // A value to represent "infinity"  
+ 
+// Function to print the distance matrix  
+void printSolution(int dist[][10], int V) {  
+    cout << "Shortest distances between every pair of vertices: \n"; 
+    for (int i = 0; i < V; i++) {  
+        for (int j = 0; j < V; j++) {  
+            if (dist[i][j] == INF)  
+                cout << "INF \t"; 
+            else 
+                cout << dist[i][j] << " \t"; 
+        } 
+        cout << endl;  
+    } 
+} 
+// Floyd -Warshall algorithm  
+void floydWarshall(int graph[][10], int V) {  
+    int dist[10][10];  
+    // Initialize the distance matrix  
+    for (int i = 0; i < V; i++)  
+        for (int j = 0; j < V; j++)  
+            dist[i][j] = graph[i][j];  
+ 
+    // Update distances using intermediate vertices  
+    for (int k = 0; k < V; k++) {  
+        for (int i = 0; i < V; i++) {  
+            for (int j = 0; j < V; j++) {  
+                if (dist[i][k] + dist[k][j] < dist[i][j])  
+                    dist[i][j] = dist[i][k] + dist[k][j];  
+            } 
+        } 
+    } 
+ 
+    printSolution(dist, V);  
+} 
+ 
+int main() {  
+    int V;  
+    cout << "Enter number of vertices: ";  
+    cin >> V;  
+    int graph[10][10];  
+    cout << "Enter adjacency matrix (use 0 for no edge): \n"; 
+    for (int i = 0; i < V; i++) {  
+        for (int j = 0; j < V; j++) {  
+            cin >> graph[i][j];  
+            if (i != j && graph[i][j] == 0)  
+                graph[i][j] = INF; // Set no edge as INF  
+        } 
+    } 
+ 
+    floydWarshall(graph, V);  
+ 
+    return 0;  
 }
 
-// Preorder Traversal (Root - Left - Right)
-void preorder(Node* root) {
-    if (root == NULL)
-        return;
-    cout << root->data << " ";
-    preorder(root->left);
-    preorder(root->right);
+Program 20
+Title: To implement a program in cpp for Minimum spanning tree using Kruskal 
+Algorithm.
+
+#include <iostream>  
+#include <vector>  
+#include <algorithm>  
+using namespace std;  
+ 
+// Structure to represent an edge  
+struct Edge {  
+    int u, v, weight;  
+}; 
+ 
+// Structure to represent a disjoint set (for Union -Find)  
+struct DisjointSet {  
+    vector<int> parent, rank;  
+    DisjointSet(int n) {  
+        parent.resize(n);  
+        rank.resize(n, 0);  
+        for (int i = 0; i < n; i++)  
+            parent[i] = i;  
+    } 
+    int find(int x) {  
+        if (parent[x] != x)  
+            parent[x] = find(parent[x]);  // Path compression  
+        return parent[x];  
+    } 
+     
+    void unite(int x, int y) {  
+        int rootX = find(x);  
+        int rootY = find(y);  
+        if (rootX == rootY) return;  
+         
+        if (rank[rootX] < rank[rootY])  
+            parent[rootX] = rootY;  
+        else if (rank[rootX] > rank[rootY])  
+            parent[rootY] = rootX;  
+        else {  
+            parent[rootY] = rootX;  
+            rank[rootX]++;  
+        } 
+    } 
+}; 
+ 
+// Comparator function to sort edges by weight  
+bool compare(Edge a, Edge b) {  
+    return a.weight < b.weight;  
+} 
+ 
+// Function to implement Kruskal's Algorithm  
+void kruskalMST(vector<Edge>& edges, int V) {  
+    sort(edges.begin(), edges.end(), compare);  // Sort edges by weight  
+    DisjointSet ds(V);  
+    vector<Edge> mst;  
+    int totalWeight = 0;  
+ 
+    for (auto edge : edges) {  
+        if (ds.find(edge.u) != ds.find(edge.v)) {  
+            mst.push_back(edge);  
+            totalWeight += edge.weight;  
+            ds.unite(edge.u, edge.v);  
+        } 
+    } 
+ 
+    cout << "Edges in the Minimum Spanning Tree: \n"; 
+    for (auto edge : mst) {  
+        cout << edge.u << " - " << edge.v << " : " << edge.weight << " \n"; 
+    } 
+    cout << "Total weight of MST: " << totalWeight << endl;  
+} 
+ 
+int main() {  
+    int V, E;  
+    cout << "Enter number of vertices and edges: ";  
+    cin >> V >> E;  
+ 
+    vector<Edge> edges(E);  
+    cout << "Enter edges (u v weight): \n"; 
+    for (int i = 0; i < E; i++) {  
+        cin >> edges[i].u >> edges[i].v >> edges[i].weight;  
+    } 
+ 
+    kruskalMST(edges, V);  
+    return 0;  
 }
 
-// Postorder Traversal (Left - Right - Root)
-void postorder(Node* root) {
-    if (root == NULL)
-        return;
-    postorder(root->left);
-    postorder(root->right);
-    cout << root->data << " ";
+Program 21
+Title: To implement a program in cpp for Minimum spanning tree using Prims 
+Algorithm.
+
+#include <iostream>  
+#include <vector>  
+#include <climits>  
+ 
+using namespace std;  
+ 
+int selectMinVertex(vector<int>& key, vector<bool>& mstSet, int V) {  
+    int minKey = INT_MAX;  
+    int vertex = -1; 
+    for (int i = 0; i < V; i++) {  
+        if (!mstSet[i] && key[i] < minKey) {  
+            minKey = key[i];  
+            vertex = i;  
+        } 
+    } 
+    return vertex;  
+} 
+ 
+void primMST(vector<vector<int>>& graph, int V) {  
+    vector<int> parent(V, -1); // Stores MST structure  
+    vector<int> key(V, INT_MAX); // Minimum edge weight to include vertex  
+    vector<bool> mstSet(V, false); // Included in MST  
+ 
+    key[0] = 0; // Start from vertex 0  
+ 
+    for (int count = 0; count < V - 1; count++) {  
+        int u = selectMinVertex(key, mstSet, V);  
+        mstSet[u] = true;  
+ 
+        // Update key values of adjacent vertices  
+        for (int v = 0; v < V; v++) {  
+            if (graph[u][v] && !mstSet[v] && graph[u][v] < key[v]) {  
+                key[v] = graph[u][v];  
+                parent[v] = u;  
+            } 
+        } 
+    } 
+ 
+    // Print the MST  
+    cout << "Edges in the Minimum Spanning Tree: \n"; 
+    int totalWeight = 0;  
+    for (int i = 1; i < V; i++) {  
+        cout << parent[i] << " - " << i << " : " << graph[i][parent[i]] << endl;  
+        totalWeight += graph[i][parent[i]];  
+    } 
+    cout << "Total weight of MST: " << totalWeight << endl;  
+} 
+int main() {  
+    int V;  
+    cout << "Enter number of vertices: ";  
+    cin >> V;  
+ 
+    vector<vector<int>> graph(V, vector<int>(V));  
+    cout << "Enter adjacency matrix (0 if no edge): \n"; 
+    for (int i = 0; i < V; i++) {  
+        for (int j = 0; j < V; j++) {  
+            cin >> graph[i][j];  
+        } 
+    } 
+ 
+    primMST(graph, V);  
+ 
+    return 0;  
 }
 
-int main() {
-    Node* root = NULL;   // Start with empty tree
+Program 22
+Title: To implement a program in cpp for Hash Table.
 
-    // Insert elements into BST
-    root = insert(root, 50);
-    insert(root, 30);
-    insert(root, 70);
-    insert(root, 20);
-    insert(root, 40);
-    insert(root, 60);
-    insert(root, 80);
-
-    // Display traversals
-    cout << "Inorder Traversal:   ";
-    inorder(root);
-    cout << endl;
-
-    cout << "Preorder Traversal:  ";
-    preorder(root);
-    cout << endl;
-
-    cout << "Postorder Traversal: ";
-    postorder(root);
-    cout << endl;
-
-    return 0;
+#include <iostream>  
+#include <list>  
+using namespace std;  
+ 
+class HashTable {  
+    int size;  
+    list<int> *table;  
+ 
+public:  
+    HashTable(int s) {  
+        size = s;  
+        table = new list<int>[size];  
+    } 
+ 
+    int hashFunction(int key) {  
+        return key % size;  
+    } 
+ 
+    void insert(int key) {  
+        int index = hashFunction(key);  
+        table[index].push_back(key);  
+    } 
+ 
+    bool search(int key) {  
+        int index = hashFunction(key);  
+        for (auto x : table[index])  
+            if (x == key) return true;  
+        return false;  
+    } 
+ 
+    void display() {  
+        for (int i = 0; i < size; i++) {  
+            cout << i << " -> "; 
+            for (auto x : table[i])  
+                cout << x << " ";  
+            cout << endl;  
+        } 
+    } 
+}; 
+ 
+int main() {  
+    int tableSize, n, key;  
+ 
+    cout << "Enter size of hash table: ";  
+    cin >> tableSize;  
+ 
+    HashTable ht(tableSize);  
+ 
+    cout << "How many elements you want to insert? ";  
+    cin >> n;  
+ 
+    for (int i = 0; i < n; i++) {  
+        cout << "Enter element " << i + 1 << ": ";  
+        cin >> key;  
+        ht.insert(key);  
+    } 
+ 
+    cout << " \nHash Table: \n"; 
+    ht.display();  
+ 
+    cout << " \nEnter key to search: ";  
+    cin >> key;  
+ 
+    if (ht.search(key))  
+        cout << key << " found in hash table. \n"; 
+    else 
+        cout << key << " not found in hash table. \n"; 
+ 
+    return 0;  
 }
+
+Program 23
+Title: To implement a program in cpp for Linear Search using array.
+
+#include <iostream>  
+using namespace std;  
+ 
+// Linear Search Function  
+int linearSearch(int arr[], int n, int key) {  
+    for (int i = 0; i < n; i++) {  
+        if (arr[i] == key) {  
+            return i; // element found, return its index  
+        } 
+    } 
+    return -1; // element not found  
+} 
+ 
+int main() {  
+    int n;  
+    cout << "Enter the number of elements in the array: ";  
+    cin >> n;  
+    int arr[n];  
+    cout << "Enter " << n << " elements: \n"; 
+    for (int i = 0; i < n; i++) {  
+        cin >> arr[i];  
+    } 
+ 
+    int key;  
+    cout << "Enter the element to search: ";  
+    cin >> key;  
+ 
+    // Call the Linear Search function  
+    int result = linearSearch(arr, n, key);  
+ 
+    if (result != -1) { 
+        cout << "Element " << key << " found at index " << result << endl;  
+    } else {  
+        cout << "Element " << key << " not found in the array." << endl;  
+    } 
+    return 0;  
+}
+
+Program 24
+Title: To implement a program in cpp for Binary Search using array.
+
+#include <iostream>  
+using namespace std;  
+ 
+// Binary Search Function  
+// Returns the index of the element if found, otherwise returns -1 
+int binarySearch(int arr[], int n, int key) {  
+    int low = 0;  
+    int high = n - 1; 
+ 
+    while (low <= high) {  
+        int mid = low + (high - low) / 2; // to avoid overflow  
+ 
+        if (arr[mid] == key) {  
+            return mid; // element found  
+        }  
+        else if (arr[mid] < key) {  
+            low = mid + 1; // search in the right half  
+        }  
+        else {  
+            high = mid - 1; // search in the left half  
+        } 
+    } 
+ 
+    return -1; // element not found  
+} 
+ 
+int main() {  
+    int n;  
+    cout << "Enter the number of elements in the sorted array: ";  
+    cin >> n;  
+ 
+    int arr[n];  
+    cout << "Enter " << n << " elements in ascending order: \n"; 
+    for (int i = 0; i < n; i++) {  
+        cin >> arr[i];  
+    } 
+ 
+    int key;  
+    cout << "Enter the element to search: ";  
+    cin >> key;  
+ 
+    // Call the Binary Search function  
+    int result = binarySearch(arr, n, key);  
+ 
+    if (result != -1) { 
+        cout << "Element " << key << " found at index " << result << endl;  
+    } else {  
+        cout << "Element " << key << " not found in the array." << endl;  
+    } 
+ 
+    return 0;  
+}
+
+Program 25
+Title: Implementation of programs based on  Bubble sort
+
+#include <iostream>  
+using namespace std;  
+ 
+int main() {  
+    int n;  
+    cout << "Enter number of elements: ";  
+    cin >> n;  
+    int arr[100];  
+ 
+    // Input elements  
+    cout << "Enter " << n << " elements: \n"; 
+    for (int i = 0; i < n; i++) {  
+        cin >> arr[i];  
+    } 
+ 
+    // Bubble Sort Algorithm  
+    for (int i = 0; i < n - 1; i++) {           // number of passes  
+        for (int j = 0; j < n - i - 1; j++) {   // compare adjacent elements  
+            if (arr[j] > arr[j + 1]) {         // if left element is bigger, swap  
+                int temp = arr[j];  
+                arr[j] = arr[j + 1];  
+                arr[j + 1] = temp;  
+            } 
+        } 
+    } 
+ 
+    // Output sorted array  
+    cout << "Sorted array: ";  
+    for (int i = 0; i < n; i++) {  
+        cout << arr[i] << " ";  
+    } 
+    return 0;  
+}
+
+Program 26
+Title: Implementation of programs based on Selection sort
+
+#include <iostream>  
+using namespace std;  
+ 
+int main() {  
+    int n;  
+    cout << "Enter number of elements: ";  
+    cin >> n;  
+    int arr[100];  
+    cout << "Enter " << n << " elements: \n";  // Input elements  
+    for (int i = 0; i < n; i++) {  
+        cin >> arr[i];  
+    } 
+ 
+    // Selection Sort  
+    for (int i = 0; i < n - 1; i++) {  
+        int minIndex = i;   // assume current index has the minimum value  
+        // find the smallest element in the remaining part  
+        for (int j = i + 1; j < n; j++) {  
+            if (arr[j] < arr[minIndex]) {  
+                minIndex = j;  
+            } 
+        } 
+        // swap only once (unlike bubble sort that swaps many times)  
+        int temp = arr[i];  
+        arr[i] = arr[minIndex];  
+        arr[minIndex] = temp;  
+    } 
+    // Output sorted array  
+    cout << "Sorted array: ";  
+    for (int i = 0; i < n; i++) {  
+        cout << arr[i] << " ";  
+    } 
+    return 0;  
+}
+
+Program 27
+Title: To implement a program in cpp for Insertion Sort.
+
+#include <iostream>  
+using namespace std;  
+ 
+int main() {  
+    int n;  
+    cout << "Enter number of elements: ";  
+    cin >> n;  
+    int arr[100];  
+    // Input elements  
+    cout << "Enter " << n << " elements: \n"; 
+    for (int i = 0; i < n; i++) {  
+        cin >> arr[i];  
+    } 
+ 
+    // Insertion Sort  
+    for (int i = 1; i < n; i++) {  
+        int key = arr[i];     // current element to be inserted  
+        int j = i - 1; 
+ 
+        // shift elements that are greater than key  
+        // (bubble sort swaps many times, insertion sort shifts)  
+        while (j >= 0 && arr[j] > key) {  
+            arr[j + 1] = arr[j];   // shifting element to the right  
+            j--; 
+        } 
+        arr[j + 1] = key;  // insert the key at correct position  
+    } 
+ 
+    // Output sorted array  
+    cout << "Sorted array: ";  
+    for (int i = 0; i < n; i++) {  
+        cout << arr[i] << " ";  
+    } 
+    return 0;  
+}
+
+Program 28
+Title: To implement a program in cpp for Radix Sort.
+
+#include <iostream>  
+using namespace std;  
+ 
+// Function to get the maximum value in array  
+int getMax(int arr[], int n) {  
+    int max = arr[0];  
+    for (int i = 1; i < n; i++) {  
+        if (arr[i] > max)  
+            max = arr[i];  
+    } 
+    return max;  
+} 
+ 
+// Counting Sort based on a specific digit (exp = 1, 10, 100...)  
+void countingSort(int arr[], int n, int exp) {  
+    int output[100];  
+    int count[10] = {0};  
+ 
+    // Count occurrences of digits  
+    for (int i = 0; i < n; i++)  
+        count[(arr[i] / exp) % 10]++;  
+    // Convert count to cumulative count  
+    for (int i = 1; i < 10; i++)  
+        count[i] += count[i - 1]; 
+ 
+    // Build output array  
+    for (int i = n - 1; i >= 0; i --) { 
+        int digit = (arr[i] / exp) % 10;  
+        output[count[digit] - 1] = arr[i];  
+        count[digit] --; 
+    } 
+ 
+    // Copy output to original array  
+    for (int i = 0; i < n; i++)  
+        arr[i] = output[i];  
+} 
+ 
+// Main Radix Sort function  
+void radixSort(int arr[], int n) {  
+    int max = getMax(arr, n);  
+ 
+    // Apply counting sort for every digit  
+    for (int exp = 1; max / exp > 0; exp *= 10)  
+        countingSort(arr, n, exp);  
+} 
+ 
+int main() {  
+    int n;  
+    cout << "Enter number of elements: ";  
+    cin >> n;  
+ 
+    int arr[100];  
+    cout << "Enter " << n << " elements: \n"; 
+    for (int i = 0; i < n; i++)  
+        cin >> arr[i];  
+ 
+    radixSort(arr, n);  
+ 
+    cout << "Sorted array: ";  
+    for (int i = 0; i < n; i++)  
+        cout << arr[i] << " ";  
+ 
+    return 0;  
+}
+
+Program 29
+Title: To implement a program in cpp for Quick Sort.
+
+#include <iostream>  
+using namespace std;  
+ 
+// Function to partition the array  
+int partition(int arr[], int low, int high) {  
+    int pivot = arr[high];  // choose the last element as pivot  
+    int i = low - 1;        // index of smaller element  
+ 
+    for (int j = low; j < high; j++) {  
+        if (arr[j] <= pivot) {  
+            i++; 
+            swap(arr[i], arr[j]);  // swap if element is smaller than pivot  
+        } 
+    } 
+    swap(arr[i + 1], arr[high]); // place pivot in correct position  
+    return i + 1;  
+} 
+ 
+// QuickSort function  
+void quickSort(int arr[], int low, int high) {  
+    if (low < high) {  
+        int pi = partition(arr, low, high);  // partitioning index  
+ 
+        quickSort(arr, low, pi - 1);   // sort elements before pivot  
+        quickSort(arr, pi + 1, high);  // sort elements after pivot  
+    } 
+} 
+ 
+// Function to print the array  
+void printArray(int arr[], int n) {  
+    for (int i = 0; i < n; i++)  
+        cout << arr[i] << " ";  
+    cout << endl;  
+} 
+ 
+// Main function  
+int main() {  
+    int n;  
+    cout << "Enter number of elements: ";  
+    cin >> n;  
+ 
+    int arr[n];  
+    cout << "Enter " << n << " elements: \n"; 
+    for (int i = 0; i < n; i++)  
+        cin >> arr[i];  
+ 
+    cout << "Original array: ";  
+    printArray(arr, n);  
+ 
+    quickSort(arr, 0, n - 1); 
+ 
+    cout << "Sorted array: ";  
+    printArray(arr, n);  
+ 
+    return 0;  
+}
+
+Program 30
+Title: To implement a program in cpp for Merge Sort.
+
+#include <iostream>  
+using namespace std;  
+ 
+// Merge two sorted subarrays arr[l..m] and arr[m+1..r]  
+void merge(int arr[], int l, int m, int r) {  
+    int n1 = m - l + 1; // size of left subarray  
+    int n2 = r - m;     // size of right subarray  
+ 
+    // create temporary arrays  
+    int L[n1], R[n2];  
+ 
+    // copy data to temp arrays  
+    for (int i = 0; i < n1; i++)  
+        L[i] = arr[l + i];  
+    for (int j = 0; j < n2; j++)  
+        R[j] = arr[m + 1 + j];  
+ 
+    int i = 0, j = 0, k = l;  
+ 
+    // merge the temp arrays back into arr[l..r]  
+    while (i < n1 && j < n2) {  
+        if (L[i] <= R[j]) {  
+            arr[k] = L[i];  
+            i++; 
+        } else {  
+            arr[k] = R[j];  
+            j++; 
+        } 
+        k++;  
+    } 
+ 
+    // copy remaining elements of L[], if any  
+    while (i < n1) {  
+        arr[k] = L[i];  
+        i++; 
+        k++;  
+    } 
+ 
+    // copy remaining elements of R[], if any  
+    while (j < n2) {  
+        arr[k] = R[j];  
+        j++; 
+        k++;  
+    } 
+} 
+ 
+// MergeSort function  
+void mergeSort(int arr[], int l, int r) {  
+    if (l < r) {  
+        int m = l + (r - l) / 2;  // middle index  
+ 
+        mergeSort(arr, l, m);     // sort first half  
+        mergeSort(arr, m + 1, r); // sort second half  
+ 
+        merge(arr, l, m, r);      // merge the two halves  
+    } 
+} 
+ 
+// Function to print the array  
+void printArray(int arr[], int size) {  
+    for (int i = 0; i < size; i++)  
+        cout << arr[i] << " ";  
+    cout << endl;  
+} 
+ 
+// Main function  
+int main() {  
+    int n;  
+    cout << "Enter number of elements: ";  
+    cin >> n;  
+ 
+    int arr[n];  
+    cout << "Enter " << n << " elements: \n"; 
+    for (int i = 0; i < n; i++)  
+        cin >> arr[i];  
+    cout << "Original array: ";  
+    printArray(arr, n);  
+ 
+    mergeSort(arr, 0, n - 1); 
+ 
+    cout << "Sorted array: ";  
+    printArray(arr, n);  
+ 
+    return 0;  
+}
+
+Program 31
+Title: To implement a program in cpp for Heap Sort.
+
+#include <iostream>  
+using namespace std;  
+ 
+// Function to heapify a subtree rooted at index i  
+void heapify(int arr[], int n, int i) {  
+    int largest = i;      // Initialize largest as root  
+    int left = 2 * i + 1; // left child  
+    int right = 2 * i + 2; // right child  
+ 
+    // If left child is larger than root  
+    if (left < n && arr[left] > arr[largest])  
+        largest = left;  
+ 
+    // If right child is larger than largest so far  
+    if (right < n && arr[right] > arr[largest])  
+        largest = right;  
+ 
+    // If largest is not root  
+    if (largest != i) {  
+        swap(arr[i], arr[largest]);  
+        heapify(arr, n, largest); // Recursively heapify the affected subtree  
+    } 
+} 
+ 
+// Heap Sort function  
+void heapSort(int arr[], int n) {  
+    // Build max heap  
+    for (int i = n / 2 - 1; i >= 0; i --) 
+        heapify(arr, n, i);  
+    // Extract elements from heap one by one  
+    for (int i = n - 1; i > 0; i --) { 
+        swap(arr[0], arr[i]);    // Move current root to end  
+        heapify(arr, i, 0);      // Call max heapify on the reduced heap  
+    } 
+} 
+ 
+// Function to print the array  
+void printArray(int arr[], int n) {  
+    for (int i = 0; i < n; i++)  
+        cout << arr[i] << " ";  
+    cout << endl;  
+} 
+ 
+// Main function  
+int main() {  
+    int n;  
+    cout << "Enter number of elements: ";  
+    cin >> n;  
+    int arr[n];  
+    cout << "Enter " << n << " elements: \n"; 
+    for (int i = 0; i < n; i++)  
+        cin >> arr[i];  
+ 
+    cout << "Original array: ";  
+    printArray(arr, n);  
+    heapSort(arr, n);  
+    cout << "Sorted array: ";  
+    printArray(arr, n);  
+    return 0;  
+}
+
